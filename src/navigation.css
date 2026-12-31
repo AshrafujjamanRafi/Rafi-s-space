@@ -1,0 +1,222 @@
+.wrap {
+  --rail-width: 252px;
+  --slide: 270ms cubic-bezier(0.22, 0.68, 0.24, 1);
+}
+.wrap[data-nav="compact"] {
+  --rail-width: 72px;
+}
+.wrap main {
+  margin-left: var(--rail-width);
+  transition: margin-left var(--slide);
+}
+#root .rail {
+  display: block;
+  width: var(--rail-width);
+  padding: 16px 12px;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  transition: width var(--slide);
+  white-space: nowrap;
+}
+#root .rail h2 {
+  margin: 0 0 8px;
+  padding: 0 0 14px;
+}
+#root .rail .brand {
+  padding: 0 0 0 6px;
+}
+#root .rail .logo {
+  flex: none;
+  transform: none;
+}
+#root .rail .navRow {
+  animation: none;
+}
+#root .rail .navLink {
+  padding: 0 0 0 9px;
+  min-height: clamp(38px, 4.7vh, 46px);
+  border: 0;
+  gap: 9px;
+  border-radius: 10px;
+  transition:
+    background 0.18s,
+    color 0.18s;
+}
+#root .rail .navGlyph {
+  transform: none;
+  transition: color 0.18s;
+}
+#root .rail .navGlyph svg {
+  width: 19px;
+  height: 19px;
+}
+#root .rail .navLink:hover .navGlyph {
+  color: var(--ink);
+}
+#root .rail .navLink.on:after {
+  content: none;
+}
+#root .rail .navLink.on:before {
+  height: 48%;
+  animation: none;
+}
+#root .rail .navLink.on .navGlyph {
+  color: var(--gold);
+}
+#root .rail .navDot,
+#root .rail .badge {
+  margin-right: 8px;
+}
+#root .rail small {
+  height: 16px;
+  margin: 14px 8px 5px;
+  transition:
+    height var(--slide),
+    margin var(--slide);
+}
+.rail .brand span,
+.rail .navLink span:not(.navGlyph) {
+  transition: opacity 0.14s 0.09s;
+}
+[data-nav="compact"] .rail :is(.brand span, .navLink span:not(.navGlyph)) {
+  opacity: 0;
+  visibility: hidden;
+  transition: none;
+}
+#root [data-nav="compact"] .rail small {
+  height: 1px;
+  margin: 9px 10px;
+  background: var(--line);
+  font-size: 0;
+  letter-spacing: 0;
+}
+#root [data-nav="compact"] .rail small:after {
+  content: none;
+}
+#root [data-nav="compact"] .rail .railTop + .navRow small {
+  margin: 0;
+  height: 0;
+}
+.railTip {
+  position: fixed;
+  left: 82px;
+  z-index: 6;
+  pointer-events: none;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  padding: 7px 12px;
+  font-size: 0.88rem;
+  box-shadow: 0 4px 18px #0003;
+  transform: translate(-3px, -50%);
+  opacity: 0;
+  transition:
+    opacity 0.1s,
+    transform 0.1s;
+}
+[data-nav="compact"] .railTip[data-show] {
+  opacity: 1;
+  transform: translate(0, -50%);
+  transition-delay: 0.12s;
+}
+.wrap header :is(button, .search) {
+  height: 42px;
+  min-width: 42px;
+  border-radius: 11px;
+}
+.wrap header button {
+  justify-content: center;
+  flex: none;
+}
+.wrap header button:hover {
+  transform: none;
+}
+.wrap header .search input {
+  min-width: 0;
+  height: 100%;
+}
+.wrap header button[aria-controls]:hover svg {
+  color: var(--gold);
+}
+.wrap .shade {
+  display: none;
+}
+@media (max-width: 950px) {
+  .wrap main {
+    margin-left: 0;
+    transition: none;
+  }
+  #root .wrap .rail {
+    width: min(300px, 90vw);
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition:
+      transform var(--slide),
+      visibility 0s 0.27s;
+    padding-block: max(16px, env(safe-area-inset-top))
+      max(16px, env(safe-area-inset-bottom));
+  }
+  #root [data-nav="open"] .rail {
+    transform: none;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+  .wrap .shade {
+    display: block;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.24s;
+  }
+  [data-nav="open"] .shade {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  html:has([data-nav="open"]),
+  body:has([data-nav="open"]) {
+    overflow: hidden;
+  }
+  .railTop {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--side);
+    box-shadow: 0 -50px var(--side);
+  }
+  .rail {
+    scroll-padding-top: 76px;
+  }
+  #root .railTop .brand {
+    width: calc(100% - 44px);
+  }
+  .rail .closeRail {
+    position: absolute;
+    right: 0;
+    top: 0;
+    padding: 8px;
+  }
+  #root .rail .navLink {
+    min-height: 44px;
+  }
+}
+@media (max-width: 680px) {
+  .wrap header {
+    flex-wrap: wrap;
+    gap: 5px;
+    justify-content: space-between;
+  }
+  .wrap header .search {
+    order: 5;
+    flex-basis: 100%;
+    max-width: none;
+    margin-top: 5px;
+  }
+  .wrap header button {
+    padding: 0 9px;
+  }
+}
+@media (max-width: 360px) {
+  .wrap header .brand {
+    display: none;
+  }
+}

@@ -4,6 +4,7 @@ import "./style.css";
 import "./motion.css";
 import "./reading.css";
 import "./noir.css";
+import "./navigation.css";
 document.body.dataset.motion =
   localStorage.motion ||
   (matchMedia("(prefers-reduced-motion: reduce)").matches ? "off" : "on");
@@ -21,7 +22,7 @@ if (
 import { Home } from "./Home";
 import { Remove, EditButton } from "./List";
 import { Trash2, MountainSnow } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useLayoutEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { Menu, Moon, Sun, Plus, Search, X, RefreshCw } from "lucide-react";
 import { db, bucket, read, write } from "./api";
@@ -91,6 +92,7 @@ function App() {
     </div>
   );
 }
+const narrow = matchMedia("(max-width: 950px)");
 function Workspace({ prefs }: { prefs: React.ReactNode }) {
   const route = () =>
     keys.find((k) => k !== "course" && location.hash === "#" + k) || "home";
@@ -106,9 +108,88 @@ function Workspace({ prefs }: { prefs: React.ReactNode }) {
     [draft, D] = useState<Draft>(),
     [quick, Q] = useState(false),
     [search, S] = useState(""),
-    [menu, M] = useState(false),
+    [mobile, setMobile] = useState(narrow.matches),
+    [expanded, expand] = useState(
+      () => localStorage.getItem("rafi.sidebar") === "expanded",
+    ),
+    [drawer, setDrawer] = useState(false),
     [date, T] = useState(today()),
     [now, Y] = useState(today());
+  const rail = useRef<HTMLElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const tip = useRef<HTMLDivElement>(null);
+  const open = mobile && drawer;
+  const compact = !mobile && !expanded;
+  const menuLabel = mobile
+    ? tr("Open navigation|মেনু খুলুন")
+    : expanded
+      ? tr("Collapse sidebar|মেনু ছোট করুন")
+      : tr("Expand sidebar|মেনু বড় করুন");
+  function hideTip() {
+    tip.current?.removeAttribute("data-show");
+  }
+  function showTip(e: React.SyntheticEvent<HTMLAnchorElement>) {
+    if (!compact || !tip.current) return;
+    const link = e.currentTarget;
+    const rect = link.getBoundingClientRect();
+    tip.current.textContent = link.getAttribute("aria-label");
+    tip.current.style.top = rect.top + rect.height / 2 + "px";
+    tip.current.dataset.show = "";
+  }
+  function toggleRail() {
+    hideTip();
+    if (mobile) setDrawer(true);
+    else {
+      localStorage.setItem("rafi.sidebar", expanded ? "collapsed" : "expanded");
+      expand(!expanded);
+    }
+  }
+  useLayoutEffect(() => {
+    function resize() {
+      hideTip();
+      setDrawer(false);
+      setMobile(narrow.matches);
+      if (narrow.matches && rail.current?.contains(document.activeElement))
+        toggle.current?.focus({ preventScroll: true });
+    }
+    narrow.addEventListener("change", resize);
+    return () => narrow.removeEventListener("change", resize);
+  }, []);
+  useLayoutEffect(() => {
+    if (!open) return;
+    const panel = rail.current!;
+    panel
+      .querySelector<HTMLButtonElement>("button")
+      ?.focus({ preventScroll: true });
+    panel.querySelector("[aria-current]")?.scrollIntoView({ block: "nearest" });
+    function handle(e: KeyboardEvent) {
+      if (e.key === "Escape") setDrawer(false);
+      if (e.key !== "Tab") return;
+      const links = panel.querySelectorAll<HTMLElement>("a,button");
+      const first = links[0],
+        last = links[links.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+    document.addEventListener("keydown", handle);
+    return () => {
+      document.removeEventListener("keydown", handle);
+      requestAnimationFrame(() =>
+        toggle.current?.focus({ preventScroll: true }),
+      );
+    };
+  }, [open]);
+  useLayoutEffect(() => {
+    if (!mobile)
+      rail.current
+        ?.querySelector("[aria-current]")
+        ?.scrollIntoView({ block: "nearest" });
+  }, [p, mobile, expanded]);
   const rows = pending
     ? raw.filter((x) => x.id !== pending.id && x.goal !== pending.id)
     : raw;
@@ -152,7 +233,7 @@ function Workspace({ prefs }: { prefs: React.ReactNode }) {
     refresh();
     const nav = () => {
       G(route());
-      M(false);
+      setDrawer(false);
       S("");
       T(today());
       window.scrollTo(0, 0);
@@ -281,7 +362,7 @@ function Workspace({ prefs }: { prefs: React.ReactNode }) {
       href="#home"
       aria-label="Rafi’s Space"
       onClick={() => {
-        M(false);
+        setDrawer(false);
         S("");
         G("home");
         window.scrollTo(0, 0);
@@ -295,9 +376,35 @@ function Workspace({ prefs }: { prefs: React.ReactNode }) {
     <Features key={p} p={p} actions={actions} date={date} set={T} />
   );
   return (
-    <div data-page={p} className={menu ? "wrap toggled" : "wrap"}>
-      <aside className="rail" aria-label="Navigation">
-        <h2>{brand}</h2>
+    <div
+      data-page={p}
+      className="wrap"
+      data-nav={
+        mobile ? (open ? "open" : "closed") : compact ? "compact" : "expanded"
+      }
+    >
+      <aside
+        ref={rail}
+        id="navigation"
+        className="rail"
+        aria-label={tr("Navigation|মেনু")}
+        role={mobile ? "dialog" : "navigation"}
+        aria-modal={open || undefined}
+        inert={mobile && !open}
+        onScroll={hideTip}
+      >
+        <div className="railTop">
+          {mobile && (
+            <button
+              className="closeRail"
+              onClick={() => setDrawer(false)}
+              aria-label={tr("Close navigation|মেনু বন্ধ করুন")}
+            >
+              <X />
+            </button>
+          )}
+          <h2>{brand}</h2>
+        </div>
         {keys.slice(0, 14).map((k, i) => {
           const Icon = pages[k][1];
           return (
@@ -322,11 +429,20 @@ function Workspace({ prefs }: { prefs: React.ReactNode }) {
               )}
               <a
                 className={p === k ? "navLink on" : "navLink"}
+                aria-label={label(k)}
+                onMouseEnter={showTip}
+                onMouseLeave={hideTip}
+                onFocus={showTip}
+                onBlur={hideTip}
+                onKeyDown={(e) => {
+                  if (e.key === "Escape") hideTip();
+                }}
                 aria-current={p === k ? "page" : undefined}
                 href={"#" + k}
                 onClick={() => {
+                  hideTip();
                   S("");
-                  M(false);
+                  setDrawer(false);
                 }}
               >
                 <span className="navGlyph">
@@ -350,10 +466,22 @@ function Workspace({ prefs }: { prefs: React.ReactNode }) {
           );
         })}
       </aside>
-      {menu && <div className="shade" onClick={() => M(false)} />}
-      <main>
+      <div ref={tip} className="railTip" aria-hidden="true" />
+      <div
+        className="shade"
+        aria-hidden="true"
+        onClick={() => setDrawer(false)}
+      />
+      <main inert={open}>
         <header>
-          <button aria-label="Menu" onClick={() => M(!menu)}>
+          <button
+            ref={toggle}
+            aria-controls="navigation"
+            aria-expanded={mobile ? open : expanded}
+            title={menuLabel}
+            aria-label={menuLabel}
+            onClick={toggleRail}
+          >
             <Menu />
           </button>
           {brand}
@@ -361,6 +489,7 @@ function Workspace({ prefs }: { prefs: React.ReactNode }) {
             <Search />
             <input
               type="search"
+              aria-label={tr("Search your space|খুঁজুন")}
               placeholder={tr("Search your space|খুঁজুন")}
               value={search}
               onChange={(e) => S(e.target.value)}
@@ -370,7 +499,12 @@ function Workspace({ prefs }: { prefs: React.ReactNode }) {
           <button aria-label="Refresh" onClick={refresh}>
             <RefreshCw />
           </button>
-          <button className="primary" disabled={!ready} onClick={() => Q(true)}>
+          <button
+            aria-label={tr("Quick add|যোগ করুন")}
+            className="primary"
+            disabled={!ready}
+            onClick={() => Q(true)}
+          >
             <Plus />
             <span>{tr("Quick add|যোগ করুন")}</span>
           </button>
@@ -532,7 +666,7 @@ function Workspace({ prefs }: { prefs: React.ReactNode }) {
                     )}
                   </>
                 )}
-                <Archive key={p} p={p} actions={actions} />
+                <Archive key={"archive-" + p} p={p} actions={actions} />
               </>
             )}
           </div>
