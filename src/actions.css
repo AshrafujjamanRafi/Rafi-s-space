@@ -1,0 +1,103 @@
+.recordActions,
+.spotActions,
+.photoReview {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.recordActions {
+  flex: none;
+}
+.recordActions button.editRecord,
+.spotActions button.editRecord {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  min-width: 38px;
+  justify-content: center;
+  border-radius: 10px;
+  padding: 6px 10px;
+  background: var(--wash);
+  color: var(--accent);
+  font-size: 0.88rem;
+}
+.recordActions .editRecord svg,
+.spotActions .editRecord svg {
+  width: 16px;
+  height: 16px;
+}
+.spotActions {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.spotActions button.editRecord {
+  color: white;
+  background: #ffffff24;
+}
+.movieGallery .movieCard > .line .recordActions {
+  position: static;
+  margin-top: 14px;
+  justify-content: flex-end;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.movieGallery .movieCard > .line .recordActions .remove {
+  position: static;
+}
+.movieGallery .movieCard summary > b {
+  padding-right: 0;
+}
+.shelf:not(:has(.movieCard)) .line {
+  flex-wrap: wrap;
+}
+.shelf:not(:has(.movieCard)) .line > details {
+  flex-basis: 100%;
+}
+.photoReview {
+  gap: 16px;
+  margin: 12px 0;
+}
+.photoReview img {
+  width: 46%;
+  max-height: 210px;
+  object-fit: contain;
+}
+.photoLabel {
+  margin-top: 14px;
+}
+article .line {
+  container-type: inline-size;
+}
+@container (max-width:390px) {
+  .recordActions .editRecord span {
+    display: none;
+  }
+  .recordActions button.editRecord {
+    padding: 5px;
+  }
+  .recordActions {
+    gap: 1px;
+  }
+  .movieCard .recordActions button.editRecord span {
+    display: inline;
+  }
+}
+@container (max-width:245px) {
+  .recordActions button.editRecord,
+  .recordActions button.remove {
+    min-width: 32px;
+    padding: 4px;
+  }
+}
+@media (max-width: 550px) {
+  article .line:has(> .recordActions) {
+    flex-wrap: wrap;
+  }
+  article .line:has(> .recordActions) > details {
+    min-width: 85px;
+  }
+  .recordActions {
+    margin-left: auto;
+  }
+}

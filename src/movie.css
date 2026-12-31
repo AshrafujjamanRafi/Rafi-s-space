@@ -1,0 +1,226 @@
+/* Movie gallery and spotlight share the same uncropped artwork. */
+section.movieGallery {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+}
+.movieGallery .shelf {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  align-items: start;
+  gap: clamp(14px, 1.5vw, 26px);
+}
+[data-page="movies"] .movieGallery .shelf article.movieCard {
+  padding: 0;
+  overflow: hidden;
+  border-radius: 19px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  box-shadow: 0 8px 26px #08122b0a;
+  max-width: 700px;
+  width: 100%;
+}
+.movieCard > .line {
+  display: block;
+  position: relative;
+  padding: 18px 20px;
+}
+.movieCard > .line .remove {
+  position: absolute;
+  right: 12px;
+  top: 10px;
+}
+.movieCard summary > b {
+  display: block;
+  line-height: 1.25;
+  font-size: 1.22rem;
+  letter-spacing: -0.025em;
+  padding-right: 35px;
+}
+.movieCard summary small {
+  font-size: 0.84rem;
+  margin-top: 12px;
+}
+.movieCard .webLink {
+  margin: 0 16px 12px;
+}
+.movieQuote {
+  position: relative;
+  margin: 9px 0 12px;
+  padding: 1px 0 1px 13px;
+  border-inline-start: 3px solid #e77898;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font:
+    italic 1.13rem/1.55 Georgia,
+    "Times New Roman",
+    serif;
+  letter-spacing: 0.004em;
+  color: var(--ink);
+  text-align: start;
+}
+.movieQuote:lang(bn) {
+  font-style: normal;
+  line-height: 1.75;
+}
+.movieCard .movieQuote {
+  margin-top: 15px;
+}
+.movieSpot .movieQuote {
+  color: #fff4e8;
+  font-size: clamp(18px, 1.55vw, 24px);
+  max-width: 55ch;
+}
+.still {
+  background: #0a1020;
+  position: relative;
+}
+.still.placeholder {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  color: #ffdeeb;
+  gap: 11px;
+  min-height: 170px;
+  padding: 20px;
+  text-align: center;
+  background: linear-gradient(125deg, #191b38, #662b54);
+}
+.still.placeholder svg {
+  width: 36px;
+  height: 36px;
+}
+.still button.openStill {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: transparent;
+  cursor: zoom-in;
+  border: 0;
+  transform: none;
+  filter: none;
+  position: relative;
+}
+.still button.openStill:focus-visible {
+  outline: 3px solid #fab3c2;
+  outline-offset: -4px;
+}
+.still button.openStill span {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  background: #090f23b8;
+  color: white;
+  padding: 8px;
+  border-radius: 50%;
+  display: grid;
+}
+.movieCard .still .openStill img,
+.movieSpot .still .openStill img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(62vh, 490px);
+  aspect-ratio: auto;
+  object-fit: contain;
+  transform: none;
+  border-radius: 0;
+  margin: 0;
+}
+.spot.movieSpot {
+  gap: clamp(16px, 2vw, 34px);
+  background: linear-gradient(120deg, #191a35, #4c2144 65%, #863154);
+}
+.spot.movieSpot .still {
+  flex: 0 1 38%;
+  border-radius: 13px;
+  overflow: hidden;
+}
+.spot.movieSpot .still .openStill img {
+  max-height: 315px;
+}
+.movieSpot .star {
+  min-width: 26px;
+}
+dialog.cinemaView {
+  border: none;
+  border-radius: 14px;
+  background: #0a1020;
+  color: white;
+  padding: 0;
+  width: fit-content;
+  max-width: 96vw;
+  max-height: 96dvh;
+  margin: auto;
+  overflow: auto;
+}
+.cinemaView::backdrop {
+  background: #030611ed;
+}
+.cinemaView .viewBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #11182b;
+  position: sticky;
+  top: 0;
+}
+.viewBar b {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  max-width: 70vw;
+}
+.viewBar a,
+.viewBar button {
+  color: white;
+  display: grid;
+  place-content: center;
+  width: 42px;
+  height: 42px;
+}
+.still dialog.cinemaView img {
+  width: auto;
+  height: auto;
+  display: block;
+  max-width: 96vw;
+  max-height: calc(96dvh - 64px);
+  object-fit: contain;
+  transform: none;
+  margin: auto;
+  border-radius: 0;
+}
+body:has(.cinemaView[open]) {
+  overflow: hidden;
+}
+.shelf article > a img,
+.shelf article > a:has(img) img,
+.shelf article > img {
+  object-fit: contain;
+  background: var(--bg);
+}
+@media (max-width: 720px) {
+  .spot.movieSpot {
+    display: block;
+  }
+  .movieSpot .still {
+    margin-bottom: 16px;
+  }
+  .movieGallery .shelf {
+    grid-template-columns: 1fr;
+  }
+  .movieCard > .line {
+    padding: 16px;
+  }
+  .movieSpot .star {
+    min-width: 0;
+    width: 10%;
+    padding: 0;
+  }
+  .movieSpot .movieQuote,
+  .movieQuote {
+    font-size: 1.08rem;
+  }
+}

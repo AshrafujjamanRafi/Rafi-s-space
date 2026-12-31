@@ -1,0 +1,438 @@
+/* Tonal surfaces. Layout, animations and imagery stay in the original sheets. */
+:root:not(.light) {
+  color-scheme: dark;
+  --bg: #050505;
+  --side: #080808;
+  --surface: #0d0d0d;
+  --card: #111111;
+  --raised: #171717;
+  --hover: #1d1d1d;
+  --ink: #f5f5f5;
+  --sub: #a0a0a0;
+  --body: #d0d0d0;
+  --label: #fff;
+  --muted: #888;
+  --line: #252525;
+  --silver: #a6a6a6;
+  --gold: #c6a66b;
+  --accent: var(--gold);
+  --blue: var(--choice, var(--gold));
+  --red: var(--silver);
+  --wash: var(--raised);
+  scrollbar-color: var(--line) var(--bg);
+}
+html.light {
+  --bg: #f5f5f5;
+  --side: #fafaf8;
+  --surface: #fafaf8;
+  --card: white;
+  --raised: #f5f5f5;
+  --hover: #ededeb;
+  --ink: #111;
+  --body: #222;
+  --label: #111;
+  --sub: #565656;
+  --muted: #666;
+  --line: #dadad8;
+  --silver: #505050;
+  --gold: #805e21;
+  --accent: var(--gold);
+  --blue: var(--choice, #c6a66b);
+  --wash: #eee;
+  --red: #555;
+}
+::selection {
+  background: #c6a66b;
+  color: #050505;
+}
+#root {
+  color: var(--body);
+  & :is(label, strong, summary) { color: var(--label); }
+  & :is(h1, h2, h3) {
+    color: var(--ink);
+  }
+  & :is(.wrap, .login) {
+    --forest: var(--silver);
+    --page: var(--card);
+    --a: var(--surface);
+    --b: var(--card);
+  }
+  & :is(.rail, .rail .navRow) {
+    --railText: var(--ink);
+    --quiet: var(--sub);
+    --railIcon: var(--silver);
+  }
+  & .rail {
+    background: var(--side);
+    border-color: var(--line);
+    box-shadow: none;
+    scrollbar-color: var(--line) var(--side);
+  }
+  & .rail h2 {
+    border-color: var(--line);
+  }
+  & .brand,
+  & .login h2 {
+    color: var(--ink);
+  }
+  & .logo {
+    color: var(--gold);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: none;
+  }
+  & .rail small:after {
+    background: var(--line);
+  }
+  & .navLink {
+    color: var(--ink);
+    background: transparent;
+    box-shadow: none;
+    border-radius: 7px;
+  }
+  & .navLink:hover,
+  & .navLink.on {
+    background: var(--hover);
+    box-shadow: none;
+  }
+  & .navGlyph,
+  & .on .navGlyph {
+    color: var(--silver);
+    background: none;
+  }
+  & .navGlyph svg {
+    color: inherit;
+    stroke-width: 1.5;
+  }
+  & .on .navGlyph {
+    color: var(--ink);
+  }
+  & .navLink.on:before {
+    width: 2px;
+    background: var(--gold);
+    height: 60%;
+  }
+  & .navLink.on:after {
+    background: linear-gradient(
+      105deg,
+      transparent 30%,
+      #ffffff09,
+      transparent 70%
+    );
+  }
+  & .navDot {
+    box-shadow: none;
+    color: var(--muted);
+  }
+  & .badge {
+    background: var(--surface);
+    color: var(--silver);
+    border: 1px solid var(--line);
+  }
+  &
+    :is(
+      section,
+      article,
+      .search,
+      .metrics a,
+      .spot,
+      .webLink,
+      .calendar button,
+      .readingCard
+    ) {
+    box-shadow: none;
+    border-color: var(--line);
+  }
+  & section {
+    background: var(--surface);
+  }
+  &
+    :is(
+      .stats section,
+      .grid section,
+      .readingCard,
+      .metrics a,
+      .spot,
+      .bank,
+      .recap,
+      .shelf article,
+      .movieGallery .movieCard,
+      .webLink,
+      .flip,
+      .flipped
+    ) {
+    background: var(--card);
+    color: var(--body);
+    border: 1px solid var(--line);
+    box-shadow: none;
+  }
+  & section.movieGallery {
+    background: none;
+    border: none;
+  }
+  & article {
+    background: transparent;
+    box-shadow: none;
+  }
+  & :is(.metrics a, .readingCard, .grid section, .shelf article) {
+    transition:
+      background 0.25s,
+      border-color 0.25s,
+      transform 0.25s;
+  }
+  & :is(.metrics a, .shelf article):hover {
+    background: var(--hover);
+  }
+  & :is(.readingCard, .grid section):hover {
+    border-color: var(--muted);
+  }
+  & .metrics a svg:first-child {
+    color: var(--silver);
+    background: var(--hover);
+    stroke-width: 1.55;
+  }
+  &
+    :is(
+      .overview h3 svg,
+      .readHeading svg,
+      .spot small,
+      .editRecord,
+      .remove,
+      .empty,
+      .doc,
+      .webLink a,
+      .star,
+      .spotActions button.editRecord,
+      .recordActions button.editRecord,
+      .favStrip button
+    ) {
+    color: var(--silver);
+  }
+  & .editRecord:hover,
+  & summary:hover,
+  & .spot .star:hover,
+  & .favStrip [aria-pressed="true"],
+  & .webLink a:hover {
+    color: var(--gold);
+  }
+  & .search,
+  & button:not([style]),
+  & .strip button {
+    background: var(--surface);
+    border-color: var(--line);
+    color: var(--ink);
+    box-shadow: none;
+  }
+  & button:not([style]):hover,
+  & .strip button:hover,
+  & button.on {
+    background: var(--hover);
+    color: var(--ink);
+    border-color: var(--muted);
+  }
+  & :is(.remove, .line > button, .spot .star, .empty, .confirm > svg) {
+    background: transparent;
+    color: var(--silver);
+  }
+  &
+    :is(
+      .primary,
+      button.primary,
+      .pageTitle > button,
+      .heroActions button:first-child,
+      .savePage,
+      .danger,
+      .fab.primary
+    ) {
+    background: var(--ink);
+    border: 1px solid var(--ink);
+    color: var(--bg);
+    box-shadow: none !important;
+  }
+  &
+    :is(
+      button.primary,
+      .pageTitle > button,
+      .savePage,
+      .danger,
+      .heroActions button:first-child
+    ):hover {
+    background: var(--gold);
+    color: var(--bg);
+    border-color: var(--gold);
+  }
+  &
+    :is(
+      input,
+      select,
+      textarea,
+      fieldset input,
+      fieldset textarea,
+      .writer textarea
+    ) {
+    background: var(--bg);
+    border-color: var(--line);
+    color: var(--ink);
+    accent-color: var(--gold);
+  }
+  & .search input {
+    background: transparent;
+  }
+  & input::placeholder,
+  & textarea::placeholder {
+    color: var(--sub);
+  }
+  & :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+  & :is(.overlay, .shade) {
+    background: #000b;
+  }
+  & :is(.overlay section, .login section, .writer, .party, [role="status"]) {
+    --ink: #f5f5f5;
+    --sub: #a0a0a0;
+    --bg: #050505;
+    --wash: #171717;
+    background: var(--raised);
+    color: var(--body);
+    border: 1px solid var(--line);
+    box-shadow: 0 16px 60px #0003;
+  }
+  & .writer textarea {
+    color: var(--ink);
+  }
+  & .pageTitle:not([data-page="books"] .pageTitle) {
+    background: var(--surface);
+  }
+  & .heading {
+    border: 1px solid var(--line);
+    box-shadow: none;
+    color: var(--ink);
+  }
+  & .hero time {
+    color: #f5f5f5;
+    background: transparent;
+    text-shadow: 0 1px 3px #0009;
+  }
+  & .pageTitle small {
+    color: var(--sub);
+  }
+  & :is(.hero, [data-page="books"] .pageTitle) :is(h1, p, small) {
+    color: #f5f5f5;
+    text-shadow: 0 1px 3px #0009;
+  }
+  & .motes i {
+    background: var(--gold);
+    box-shadow: 0 0 7px var(--gold);
+  }
+  & .plot span {
+    background: var(--muted);
+  }
+  & .plot .current span,
+  & .track i,
+  & .liquid div {
+    background: var(--blue);
+  }
+  & .plot .current small,
+  & .meter b {
+    color: var(--gold);
+  }
+  & .track,
+  & .liquid,
+  & progress {
+    background: var(--line);
+  }
+  & progress::-webkit-progress-value {
+    background: var(--blue);
+  }
+  & progress::-moz-progress-bar {
+    background: var(--blue);
+  }
+  & :is(.ring b, .calendar button, .bank button) {
+    background: var(--surface);
+    color: var(--ink);
+  }
+  & .calendar button.primary {
+    background: var(--hover);
+    color: var(--ink);
+    border-color: var(--gold);
+  }
+  & .calendar button.on {
+    border-color: var(--silver);
+  }
+  &
+    :is(
+      .shelf article,
+      .folders section,
+      .movieQuote,
+      article[data-priority] summary,
+      [data-page="journal"] article
+    ) {
+    border-color: var(--line);
+  }
+  & .movieQuote,
+  & article[data-priority="High"] summary {
+    border-color: var(--gold);
+  }
+  & .movieQuote {
+    color: var(--body);
+  }
+  & :is(.binding img, .shelf img, .linen, .fallback) {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: none;
+  }
+  & .linen {
+    border: 1px solid var(--line);
+    box-shadow: inset 5px 0 var(--hover);
+    color: var(--silver);
+  }
+  & :is(.still, .still.placeholder, .cinemaView, .viewBar) {
+    background: #080808;
+    color: #f5f5f5;
+  }
+  & .still .openStill,
+  & .still .openStill:hover {
+    background: transparent;
+    border: 0;
+  }
+  & .still .openStill span {
+    background: #050505bf;
+    color: #f5f5f5;
+  }
+  & .cinemaView::backdrop {
+    background: #050505ed;
+  }
+  & table {
+    color: var(--body);
+    background: var(--surface);
+    border-color: var(--line);
+  }
+  & :is(th, td) {
+    border-color: var(--line);
+  }
+  & tr:hover {
+    background: var(--hover);
+  }
+}
+.light
+  #root
+  :is(.overlay section, .login section, .writer, .party, [role="status"]) {
+  --ink: #111;
+  --body: #222;
+  --label: #111;
+  --bg: #fff;
+  --sub: #565656;
+}
+
+:root:not(.light) body[data-paper="night"] #root .writer textarea {
+  background: var(--bg);
+}
+:root:not(.light) body:is([data-paper="rain"], [data-paper="autumn"]) #root .writer textarea {
+  background: repeating-linear-gradient(transparent 0 31px, var(--line) 31px 32px) var(--surface);
+}
+:root:not(.light) body[data-paper="autumn"] #root .writer textarea {
+  background-color: var(--card);
+  border-inline-start: 1px solid #c6a66b;
+}
